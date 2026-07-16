@@ -55,8 +55,8 @@ for i in range(1, 20 + 1):
     
     soup = BeautifulSoup(site.content, 'html.parser')
     
-    # --- ALTERAÇÃO PRINCIPAL: SELETOR MAIS AGRESSIVO E GENÉRICO ---
-    # Buscamos por qualquer 'li' ou 'div' que contenha a classe 'promotion-item__container' ou 'ui-list__item'
+  
+    # Buscando por qualquer 'li' ou 'div' que contenha a classe 'promotion-item__container' ou 'ui-list__item'
     
     # Tenta o seletor mais genérico para os itens da lista
     products = soup.find_all(['li', 'div'], class_=re.compile(r'(promotion-item__container|ui-list__item|ui-list-item-container)'))
@@ -70,7 +70,7 @@ for i in range(1, 20 + 1):
 
     for product in products:
         
-        # O BLOCO DE EXTRAÇÃO DE DADOS AGORA É MAIS FLEXÍVEL NA BUSCA PELO PREÇO E TÍTULO
+        
         
         # 1. Tenta encontrar o Desconto
         discount_p = product.find('span', class_=re.compile('andes-money-amount__discount'))
@@ -81,7 +81,7 @@ for i in range(1, 20 + 1):
             if match:
                 discount = int(match.group())
                 
-                # Seu filtro: Descontos maiores que 15%
+                # Filtro: Descontos maiores que 15%
                 if discount > 15:
                     
                     try:
@@ -107,7 +107,7 @@ for i in range(1, 20 + 1):
                         print(f"AVISO: Erro de extração de dados em um produto (Erro: {e}). Pulando este item.")
                         continue
         
-    # Adiciona um pequeno delay para ser educado com o servidor
+    # Adiciona um pequeno delay 
     time.sleep(1)
 
 
